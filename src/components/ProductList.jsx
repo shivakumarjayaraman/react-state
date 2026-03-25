@@ -1,0 +1,41 @@
+export default function ProductList({ products, onDelete }) {
+  if (products.length === 0) {
+    return <p style={{ color: '#6b7280', fontStyle: 'italic' }}>No products yet. Add one above!</p>
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      {products.map(product => (
+        <div
+          key={product.id}
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '12px 16px',
+            border: '1px solid #e5e7eb',
+            borderRadius: '6px',
+            background: 'white',
+          }}
+        >
+          <div>
+            <strong>{product.name}</strong>
+            <span style={{ marginLeft: '12px', color: '#1e40af', fontWeight: 'bold' }}>
+              ${product.price.toFixed(2)}
+            </span>
+            <span style={{ marginLeft: '8px', fontSize: '13px', color: '#6b7280' }}>
+              Stock: {product.stockQuantity}
+            </span>
+          </div>
+
+          <button
+            onClick={() => onDelete(product.id)}
+            style={{ background: 'none', border: '1px solid #dc2626', color: '#dc2626', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer' }}
+          >
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
